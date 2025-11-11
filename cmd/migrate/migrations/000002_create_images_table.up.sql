@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS Images (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id INT NOT NULL,
+    name TEXT,
+    date DATETIME NOT NULL,
+    FOREIGN KEY (owner_id) REFERENCES Users(id) 
+);
