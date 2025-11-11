@@ -11,11 +11,14 @@ func (app *application) routes() http.Handler {
 
 	v1 := g.Group("api/v1")
 	{
-		v1.POST("/image", app.createImagepost)
-		v1.GET("/image", app.getImageposts)
-		v1.GET("/image/:id", app.getImagepost)
-		v1.PUT("/image/:id", app.updateImagepost)
-		v1.DELETE("/image/:id", app.deleteImagepost)
+		v1.POST("/image", app.createImage)
+		v1.GET("/image", app.getImages)
+		v1.GET("/image/:id", app.getImage)
+		v1.PUT("/image/:id", app.updateImage)
+		v1.DELETE("/image/:id", app.deleteImage)
+
+		v1.POST("/users", app.createUser)
+		v1.GET("/users/:id", app.getUserById)
 	}
 	return g
 }

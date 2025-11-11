@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (app *application) createImagepost(c *gin.Context) {
+func (app *application) createImage(c *gin.Context) {
 	var image database.Image
 
 	if err := c.ShouldBindJSON(&image); err != nil {
@@ -16,17 +16,17 @@ func (app *application) createImagepost(c *gin.Context) {
 		return
 	}
 
-	err := app.models.Images.insert(&image)
+	err := app.models.Images.Create(&image)
 
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error on function app.models.Images.Create() - " + err.Error()})
 		return
 	}
 
 	c.JSON(http.StatusCreated, image)
 }
 
-func (app *application) getImagepost(c *gin.Context) {
+func (app *application) getImage(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("id"))
 
 	if err != nil {
@@ -49,7 +49,18 @@ func (app *application) getImagepost(c *gin.Context) {
 	c.JSON(http.StatusOK, image)
 }
 
-func (app *application) updateImagepost(c *gin.Context) {
+func (app *application) getImages(c *gin.Context) {
+	images, err := app.models.Images.GetAll()
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, images)
+}
+
+func (app *application) updateImage(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("id"))
 
 	if err != nil {
@@ -57,19 +68,47 @@ func (app *application) updateImagepost(c *gin.Context) {
 		return
 	}
 
-	var image database.Image
-
-	if err = c.ShouldBindJSON(&image); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Malformed request"})
+	existingImage, err := app.models.Images.Get(id)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "app.models.Images.Get(id)" + err.Error()})
 		return
 	}
 
-	err = app.models.Images.update(id, &image)
+	if existingImage == nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Image not found"})
+	}
+
+	updatedImage := &database.Image{}
+	updatedImage.Id = existingImage.Id
+	updatedImage.OwnerId = existingImage.OwnerId
+
+	if err = c.ShouldBindJSON(&updatedImage); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "c.ShouldBindJSON(&updatedImage) - " + err.Error()})
+		return
+	}
+
+	updatedImage.Id = existingImage.Id
+
+	if err = app.models.Images.Update(updatedImage); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "app.models.Images.Update(updatedImage)" + err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, updatedImage)
+}
+
+func (app *application) deleteImage(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
 
 	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	if err = app.models.Images.Delete(id); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusNoContent, image)
+	c.JSON(http.StatusNoContent, nil)
 }
