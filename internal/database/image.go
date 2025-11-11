@@ -6,7 +6,7 @@ type ImageModel struct {
 	DB *sql.DB
 }
 
-type ImagePost struct {
+type Image struct {
 	Id      int    `json:"id"`
 	OwnerId int    `json:"owner_id" binding:"required"`
 	Name    string `json:"name" binding:"required"`
