@@ -25,6 +25,15 @@ components:
           examples:
             - "root@root.com"
             - "user@mail.com"
+        date_registered:
+          type: string
+          examples:
+            - "2006-01-02"
+        biography:
+          type: string
+          examples:
+            - ""
+            - "Biography about me"
     Image:
       type: object
       properties:
