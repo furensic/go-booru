@@ -6,12 +6,14 @@ API Backend for a booru style image board.
 
 ## Users table
 
-| Column   | Description                                                     |
-| :------- | :-------------------------------------------------------------- |
-| id       | Primary key, auto-incremented, unique identifier for each user. |
-| username | Unique and required, username of the user.                      |
-| email    | Required, email of the user.                                    |
-| password | Required, stored secretly, used for authentication.             |
+| Column          | Description                                                     |
+| :-------------- | :-------------------------------------------------------------- |
+| id              | Primary key, auto-incremented, unique identifier for each user. |
+| username        | Unique and required, username of the user.                      |
+| email           | Required, email of the user.                                    |
+| password        | Required, stored secretly, used for authentication.             |
+| date_registered | Required, registration date of the user.                        |
+| biography       | Customizable biography text for each user. Can be blank         |
 
 ## ImagePosts table
 

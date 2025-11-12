@@ -3,6 +3,7 @@ package database
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 )
 
@@ -23,9 +24,9 @@ func (m *UserModel) Create(u *User) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	query := "INSERT INTO users (username, email, password) VALUES ($1, $2, $3) RETURNING id"
+	query := "INSERT INTO users (username, email, password, date_registered) VALUES ($1, $2, $3, $4) RETURNING id"
 
-	return m.DB.QueryRowContext(ctx, query, u.Username, u.Email, u.Password).Scan(&u.Id)
+	return m.DB.QueryRowContext(ctx, query, u.Username, u.Email, u.Password, u.DateRegistered).Scan(&u.Id)
 }
 
 func (m *UserModel) Get(id int) (*User, error) {
@@ -43,6 +44,8 @@ func (m *UserModel) Get(id int) (*User, error) {
 		}
 		return nil, err
 	}
+
+	fmt.Println(user)
 
 	return &user, nil
 }

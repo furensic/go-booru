@@ -3,6 +3,7 @@ package main
 import (
 	"go-booru/internal/database"
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
@@ -30,9 +31,11 @@ func (app *application) registerUser(c *gin.Context) {
 
 	register.Password = string(hashedPassword)
 	user := database.User{
-		Email:    register.Email,
-		Password: register.Password,
-		Username: register.Username,
+		Email:          register.Email,
+		Password:       register.Password,
+		Username:       register.Username,
+		DateRegistered: time.Now().String(),
+		Biography:      "",
 	}
 
 	err = app.models.Users.Create(&user)
