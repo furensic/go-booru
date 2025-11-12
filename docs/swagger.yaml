@@ -1,5 +1,22 @@
 basePath: /api/v1
 definitions:
+  database.Image:
+    properties:
+      date:
+        description: add validation later. removed this for testing
+        type: string
+      id:
+        type: integer
+      image_uri:
+        type: string
+      name:
+        type: string
+      owner_id:
+        type: integer
+    required:
+    - name
+    - owner_id
+    type: object
   database.User:
     properties:
       biography:
@@ -20,6 +37,64 @@ info:
   title: go-booru-server
   version: "1.0"
 paths:
+  /images:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Image name, defaults to filename
+        in: query
+        name: name
+        type: string
+      - description: Image URI
+        in: query
+        name: image_uri
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/database.Image'
+        "400":
+          description: Bad Request
+          schema:
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            type: object
+      summary: Create a new image
+      tags:
+      - image
+  /images/{id}:
+    get:
+      parameters:
+      - description: Image ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/database.Image'
+        "400":
+          description: Bad Request
+          schema:
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            type: object
+      summary: Get Image by ID
+      tags:
+      - image
   /users/{id}:
     get:
       parameters:

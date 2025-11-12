@@ -8,6 +8,21 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// createImage godoc
+//
+//	@Summary	Create a new image
+//	@Tags		image
+//	@Accept		json
+//	@Produce	json
+//
+//	@Param		name		query		string	false	"Image name, defaults to filename"
+//	@Param		image_uri	query		string	true	"Image URI"
+//
+//	@Success	201			{object}	database.Image
+//	@Failure	400			{object}	object
+//	@Failure	500			{object}	object
+//
+//	@Router		/images [post]
 func (app *application) createImage(c *gin.Context) {
 	var image database.Image
 
@@ -26,6 +41,18 @@ func (app *application) createImage(c *gin.Context) {
 	c.JSON(http.StatusCreated, image)
 }
 
+// getImage godoc
+//
+//	@Summary	Get Image by ID
+//	@Tags		image
+//	@Produce	json
+//
+//	@Param		id	path		int	true	"Image ID"
+//	@Success	201	{object}	database.Image
+//	@Failure	400	{object}	object
+//	@Failure	500	{object}	object
+//
+//	@Router		/images/{id} [get]
 func (app *application) getImage(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("id"))
 
