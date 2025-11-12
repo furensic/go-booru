@@ -1,0 +1,41 @@
+basePath: /api/v1
+definitions:
+  database.User:
+    properties:
+      biography:
+        type: string
+      date_registered:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      username:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: go-booru-server
+  title: go-booru-server
+  version: "1.0"
+paths:
+  /users/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/database.User'
+      summary: Get a User by ID
+      tags:
+      - users
+swagger: "2.0"

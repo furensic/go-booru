@@ -16,6 +16,12 @@ type application struct {
 	models    database.Models
 }
 
+//	@title			go-booru-server
+//	@version		1.0
+//	@description	go-booru-server
+
+// @host		localhost:8080
+// @BasePath	/api/v1
 func main() {
 	db, err := sql.Open("sqlite3", "./data.db")
 	if err != nil {

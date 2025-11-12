@@ -4,6 +4,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func (app *application) routes() http.Handler {
@@ -19,6 +22,8 @@ func (app *application) routes() http.Handler {
 
 		v1.POST("/auth/register", app.registerUser)
 		v1.GET("/users/:id", app.getUserById)
+
+		v1.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	}
 	return g
 }

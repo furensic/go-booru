@@ -9,3 +9,9 @@ migrate-down:
 
 air:
 	~/go/bin/air
+
+swag:
+	~/go/bin/swag init -g cmd/api/main.go
+
+swagfmt:
+	~/go/bin/swag fmt
