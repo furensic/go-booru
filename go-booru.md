@@ -36,7 +36,10 @@ API Backend for a booru style image board.
 
 - Integrate Swagger, or some other documentation tool into my project so i dont need to manually create a Hoppscotch Collection
 - Try to correct the Makefile to run:
-  - air server from ~/go/bin/air, or add it to path
-  - go run cmd/migrate/main.go up / down
+  - create a new migration with migrate create -ext sql -dir ./cmd/migrate/migrations -seq
+  - air server from ~/go/bin/air, or add it to path. done
+  - go run cmd/migrate/main.go up / down. done
   - sqlite3 data.db
   - Delete data.db
+- Username history table
+- Comment endpoints for auto doc
