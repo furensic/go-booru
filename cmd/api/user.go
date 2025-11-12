@@ -28,3 +28,7 @@ func (app *application) getUserById(c *gin.Context) {
 
 	c.JSON(http.StatusOK, user)
 }
+
+// TODO:
+// updateUser()
+// deleteUser()

@@ -79,8 +79,8 @@ func (app *application) updateImage(c *gin.Context) {
 	}
 
 	updatedImage := &database.Image{}
-	updatedImage.Id = existingImage.Id
-	updatedImage.OwnerId = existingImage.OwnerId
+	updatedImage.Id = existingImage.Id           // TODO: Pointer could be nil
+	updatedImage.OwnerId = existingImage.OwnerId // TODO: Pointer could be nil
 
 	if err = c.ShouldBindJSON(&updatedImage); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "c.ShouldBindJSON(&updatedImage) - " + err.Error()})

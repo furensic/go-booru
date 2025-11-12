@@ -20,6 +20,7 @@ type User struct {
 	Biography      string `json:"biography"`
 }
 
+// TODO: Insert blank biography. Should not matter too much though
 func (m *UserModel) Create(u *User) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
@@ -29,6 +30,7 @@ func (m *UserModel) Create(u *User) error {
 	return m.DB.QueryRowContext(ctx, query, u.Username, u.Email, u.Password, u.DateRegistered).Scan(&u.Id)
 }
 
+// TODO: Return date_registered and biography of user
 func (m *UserModel) Get(id int) (*User, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
