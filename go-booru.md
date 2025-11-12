@@ -43,3 +43,11 @@ API Backend for a booru style image board.
   - Delete data.db
 - Username history table
 - Comment endpoints for auto doc
+
+## How to store images
+
+Unsure about how to store uploaded images.
+
+- Store inside the project root in a media folder (not preferred)
+- Use some other technology to store images. e.g MongoDB (which could also help reduce SQL lookup times for likes/comments on a given image, need to test this though)
+- S3 Bucket/Minio block storage, could be a seperate driver that would be toggled on or off in the application configuration
