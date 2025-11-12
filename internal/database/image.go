@@ -15,6 +15,7 @@ type Image struct {
 	OwnerId int    `json:"owner_id" binding:"required"`
 	Name    string `json:"name" binding:"required"`
 	Date    string `json:"date"` // add validation later. removed this for testing
+	Uri     string `json:"image_uri"`
 }
 
 func (m *ImageModel) Get(id int) (*Image, error) {
