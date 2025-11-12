@@ -26,7 +26,7 @@ func (m *ImageModel) Get(id int) (*Image, error) {
 
 	var image Image
 
-	err := m.DB.QueryRowContext(ctx, query, id).Scan(&image.Id, &image.OwnerId, &image.Name, &image.Date)
+	err := m.DB.QueryRowContext(ctx, query, id).Scan(&image.Id, &image.OwnerId, &image.Name, &image.Date, &image.Uri)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
@@ -54,7 +54,7 @@ func (m *ImageModel) GetAll() ([]*Image, error) {
 
 	for rows.Next() {
 		var image Image
-		err := rows.Scan(&image.Id, &image.OwnerId, &image.Name, &image.Date)
+		err := rows.Scan(&image.Id, &image.OwnerId, &image.Name, &image.Date, &image.Uri)
 		if err != nil {
 			return nil, err
 		}
@@ -73,9 +73,9 @@ func (m *ImageModel) Create(i *Image) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	query := "INSERT INTO images (owner_id, name, date) VALUES ($1, $2, $3) RETURNING id"
+	query := "INSERT INTO images (owner_id, name, date, image_uri) VALUES ($1, $2, $3, $4) RETURNING id"
 
-	return m.DB.QueryRowContext(ctx, query, i.OwnerId, i.Name, i.Date).Scan(&i.Id)
+	return m.DB.QueryRowContext(ctx, query, i.OwnerId, i.Name, i.Date, i.Uri).Scan(&i.Id)
 }
 
 func (m *ImageModel) Update(i *Image) error {

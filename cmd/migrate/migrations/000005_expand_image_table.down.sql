@@ -1,0 +1,2 @@
+ALTER TABLE Images
+DROP COLUMN image_uri;
