@@ -29,3 +29,12 @@ API Backend for a booru style image board.
 | id           | Primary key, auto-incremented, unique identifier for each ImageLike.      |
 | user_id      | Foreign key referencing `users`, links an ImageLike to a user.            |
 | imagepost_id | Foreign key referencing `imageposts`, links an ImageLike to an ImagePost. |
+
+## Stuff i would like to add
+
+- Integrate Swagger, or some other documentation tool into my project so i dont need to manually create a Hoppscotch Collection
+- Try to correct the Makefile to run:
+  - air server from ~/go/bin/air, or add it to path
+  - go run cmd/migrate/main.go up / down
+  - sqlite3 data.db
+  - Delete data.db
