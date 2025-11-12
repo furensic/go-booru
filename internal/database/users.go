@@ -21,7 +21,7 @@ func (m *UserModel) Create(u *User) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	query := "INSERT INTO Users (username, email, password) VALUES ($1, $2, $3)"
+	query := "INSERT INTO users (username, email, password) VALUES ($1, $2, $3) RETURNING id"
 
 	return m.DB.QueryRowContext(ctx, query, u.Username, u.Email, u.Password).Scan(&u.Id)
 }

@@ -10,3 +10,7 @@ type ImageLike struct {
 	UserId  int `json:"user_id"`
 	ImageId int `json:"imagepost_id"`
 }
+
+func (m *ImageLikeModel) Create(i ImageLike) error {
+	return nil
+}

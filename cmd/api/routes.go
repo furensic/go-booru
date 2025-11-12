@@ -17,7 +17,7 @@ func (app *application) routes() http.Handler {
 		v1.PUT("/image/:id", app.updateImage)
 		v1.DELETE("/image/:id", app.deleteImage)
 
-		v1.POST("/users", app.createUser)
+		v1.POST("/auth/register", app.registerUser)
 		v1.GET("/users/:id", app.getUserById)
 	}
 	return g

@@ -72,7 +72,7 @@ func (m *ImageModel) Create(i *Image) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	query := "INSERT INTO images (owner_id, name, date) VALUES ($1, $2, $3)"
+	query := "INSERT INTO images (owner_id, name, date) VALUES ($1, $2, $3) RETURNING id"
 
 	return m.DB.QueryRowContext(ctx, query, i.OwnerId, i.Name, i.Date).Scan(&i.Id)
 }
