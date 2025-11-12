@@ -11,10 +11,12 @@ type UserModel struct {
 }
 
 type User struct {
-	Id       int    `json:"id"`
-	Username string `json:"username"`
-	Email    string `json:"email"`
-	Password string `json:"-"` // remove password field from JSON
+	Id             int    `json:"id"`
+	Username       string `json:"username"`
+	Email          string `json:"email"`
+	Password       string `json:"-"` // remove password field from JSON
+	DateRegistered string `json:"date_registered"`
+	Biography      string `json:"biography"`
 }
 
 func (m *UserModel) Create(u *User) error {
