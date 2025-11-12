@@ -20,8 +20,10 @@ tmp_dir = "tmp"
   log = "build-errors.log"
   poll = false
   poll_interval = 0
-  post_cmd = []
-  pre_cmd = []
+  post_cmd = ["make swag"]
+  pre_cmd = [
+    "make swagfmt"
+  ]
   rerun = false
   rerun_delay = 500
   send_interrupt = false
