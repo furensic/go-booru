@@ -39,8 +39,8 @@ API Backend for a booru style image board.
   - create a new migration with migrate create -ext sql -dir ./cmd/migrate/migrations -seq
   - air server from ~/go/bin/air, or add it to path. done
   - go run cmd/migrate/main.go up / down. done
-  - sqlite3 data.db
-  - Delete data.db
+  - sqlite3 data.db. done
+  - Delete data.db. done
 - Username history table
 - Comment endpoints for auto doc
 

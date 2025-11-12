@@ -15,3 +15,10 @@ swag:
 
 swagfmt:
 	~/go/bin/swag fmt
+
+sqlite:
+	sqlite3 data.db
+
+rmdb:
+	rm data.db; \
+	go run cmd/migrate/main.go up
